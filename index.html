@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牍言</title>
+<style>
+:root{--paper:#e9dfc4;--leaf:#f4ecd6;--ink:#241e17;--soft:#6a5d48;--cinnabar:#9d2b1f;--indigo:#1f3a4d;--bamboo:#c9a866;--cord:#4a3320;--rule:#a8956b}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/2 "Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",SimSun,serif}
+.kai,h1,h2,h3,.slip,nav a,.seal{font-family:"Kaiti SC",KaiTi,STKaiti,"TW-Kai","AR PL UKai CN","Noto Serif CJK SC",serif}
+nav{position:sticky;top:0;z-index:2;background:var(--indigo);border-bottom:4px double var(--bamboo)}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none}
+nav a{display:block;padding:6px 20px;color:var(--leaf);text-decoration:none;font-size:19px;letter-spacing:.2em}
+nav a:hover,nav a:focus-visible{background:var(--cinnabar);outline:0}
+.frame{max-width:980px;margin:28px auto;padding:6px;border:3px solid var(--ink);background:var(--leaf)}
+.inner{border:1px solid var(--ink);padding:0 48px 48px}
+header{display:flex;gap:40px;align-items:stretch;justify-content:space-between;padding:44px 0 36px;border-bottom:1px solid var(--rule)}
+.titles{display:flex;flex-direction:row-reverse;gap:18px;flex:none}
+h1{writing-mode:vertical-rl;font-size:96px;line-height:1.1;letter-spacing:.12em;font-weight:700}
+.sub{writing-mode:vertical-rl;font-size:19px;letter-spacing:.3em;color:var(--soft);border-right:1px solid var(--cinnabar);padding-right:6px}
+.seal{writing-mode:vertical-rl;align-self:flex-end;background:var(--cinnabar);color:var(--leaf);border:2px solid var(--cinnabar);outline:1px solid var(--leaf);outline-offset:-5px;padding:10px 7px;font-size:19px;letter-spacing:.15em;line-height:1.35}
+.bundle{min-width:0;overflow-x:auto;padding:4px 0}
+.slips{position:relative;display:flex;flex-direction:row-reverse;gap:5px;width:max-content}
+.slip{writing-mode:vertical-rl;width:42px;height:300px;padding:34px 0;background:var(--bamboo);border:1px solid var(--cord);font-size:20px;line-height:40px;white-space:pre;color:var(--ink)}
+.slips::before,.slips::after{content:"";position:absolute;left:0;right:0;height:5px;border-top:2px solid var(--cord);border-bottom:2px solid var(--cord);z-index:1}
+.slips::before{top:20px}.slips::after{bottom:20px}
+.cap{font-size:14px;color:var(--soft);text-align:right}
+section{padding-top:56px;scroll-margin-top:30px}
+h2{display:flex;align-items:center;gap:16px;font-size:34px;letter-spacing:.25em;margin-bottom:20px}
+h2::before{content:"";width:30px;height:38px;flex:none;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 62%,0 100%)}
+h2::after{content:"";flex:1;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:7px}
+p{max-width:42em;margin-bottom:12px;text-align:justify}
+b{color:var(--cinnabar)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin:20px 0}
+.three>div{padding:18px 20px}
+.three>div+div{border-left:1px solid var(--ink)}
+.three h3{color:var(--cinnabar);margin-bottom:6px}
+h3{font-size:23px;letter-spacing:.15em}
+ol.steps{list-style:none;counter-reset:s;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s,cjk-ideographic);flex:none;width:34px;height:34px;line-height:32px;text-align:center;border:1px solid var(--cinnabar);color:var(--cinnabar);font-weight:700}
+.lesson{margin-top:36px}
+.no{display:inline-block;background:var(--cinnabar);color:var(--leaf);font-size:16px;padding:0 10px;margin-right:12px;vertical-align:3px}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin:8px 0;border:1px solid var(--ink)}
+figure{display:flex;flex-direction:column;min-width:0}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:2px 14px;border-bottom:1px solid var(--ink);font-size:15px;letter-spacing:.3em;min-height:36px}
+pre{flex:1;overflow-x:auto;padding:12px 16px;font:16px/1.9 "NSimSun","Noto Sans Mono CJK SC","Songti SC",monospace}
+.code{background:var(--paper)}
+.echo{background:var(--ink);color:var(--leaf);border-left:1px solid var(--ink)}
+.echo figcaption{border-color:var(--soft)}
+.echo pre{white-space:pre-wrap}
+.in{color:var(--bamboo)}
+.copy{font:inherit;font-size:14px;background:none;border:1px solid var(--cinnabar);color:var(--cinnabar);padding:0 10px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:var(--cinnabar);color:var(--leaf);outline:0}
+.note{font-size:15px;color:var(--soft)}
+.root{width:max-content;max-width:100%;margin:20px auto 0;padding:6px 28px;background:var(--cinnabar);color:var(--leaf);font-size:21px;letter-spacing:.2em}
+.root+.deps::before{content:"";position:absolute;left:50%;top:0;height:20px;border-left:2px solid var(--ink)}
+.deps{position:relative;list-style:none;padding-top:20px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.deps li{position:relative;width:calc(25% - 9px);border:1px solid var(--ink);border-top:4px solid var(--indigo);padding:10px 14px;background:var(--paper);line-height:1.8}
+.deps p{margin:4px 0 0;font-size:15px;text-align:left}
+.kind{float:right;font-size:13px;color:var(--soft);border:1px solid var(--rule);padding:0 6px}
+.deps h3{font-size:20px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:520px;border-collapse:collapse;border:2px solid var(--ink)}
+th,td{border:1px solid var(--rule);padding:8px 14px;text-align:left;vertical-align:top}
+th{width:5.5em;background:var(--paper);color:var(--cinnabar);letter-spacing:.2em}
+.ops{font-weight:700}
+footer{margin-top:60px;padding-top:24px;border-top:3px double var(--ink);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+footer p{margin:0}
+@media(max-width:720px){
+.frame{margin:10px 8px}.inner{padding:0 16px 32px}
+nav a{padding:4px 10px;font-size:16px;letter-spacing:.05em}
+header{flex-direction:column-reverse;align-items:center}
+.bundle{max-width:100%}
+h1{font-size:72px}
+.three,.pair{grid-template-columns:minmax(0,1fr)}
+.deps li{width:100%}
+.three>div+div{border-left:0;border-top:1px solid var(--ink)}
+.echo{border-left:0}
+h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="目录"><ul>
+<li><a href="#origin">缘起</a></li><li><a href="#tool">器用</a></li><li><a href="#build">构造</a></li><li><a href="#start">启用</a></li><li><a href="#learn">习作</a></li><li><a href="#orders">令目</a></li>
+</ul></nav>
+<main class="frame"><div class="inner">
+
+<header>
+<div>
+<div class="bundle"><div class="slips" aria-label="竹简上之示例程序"><span class="slip">藏　题，“善哉”</span><span class="slip">令　丙，三</span><span class="slip">再：</span><span class="slip">　诵　题</span><span class="slip">　行</span><span class="slip">　循　丙，再</span><span class="slip">毕</span></div></div>
+<p class="cap">简上之文，自右而左读之：三书“善哉”。</p>
+</div>
+<div class="titles">
+<h1>牍言</h1>
+<p class="sub">以文言驭机巧</p>
+<div class="seal" aria-label="麦稞落印">麦稞落印</div>
+</div>
+</header>
+
+<section id="origin">
+<h2>缘起</h2>
+<p>古者书于简牍，一简一行，言简而意明。汇编之语，亦一行一令，直指机器之所为。二者相契，遂有<b>牍言</b>。</p>
+<p>牍言以汉字为令，以全角为符，数目亦书汉字。令虽简约，而算术、跳转、子程、府库、文字、问答诸事皆备。习之者可观机器运行之理，而不失文字之雅。</p>
+<div class="three">
+<div><h3>其卷</h3><p>原稿之缀曰 <b>.牍</b>，铸成之缀曰 <b>.简</b>。简者，勘校既毕之物，可径施行。</p></div>
+<div><h3>其器</h3><p>八干（甲至辛）以暂存，府库四千零九十六格以久藏，另有一叠以备进出。</p></div>
+<div><h3>其文</h3><p>引号两体通用；运算皆书汉字，如（甲加乙乘三）；※ 以下为批注。</p></div>
+</div>
+</section>
+
+<section id="tool">
+<h2>器用</h2>
+<p>编辑器分设两窗：一以著文，一以听回音。程序有问，即于回音之末作答。</p>
+<div class="three">
+<div><h3>著文</h3><p>诸令以色相别；点行号可选整行；右键有便捷之单；符号栏随窗自折。</p></div>
+<div><h3>施行</h3><p>可通篇施行，亦可逐句徐行。欲观八干、府库与清单者，于「设置」之「高级」启之。</p></div>
+<div><h3>称心</h3><p>配色有素笺、青简、墨夜三种。字号、缩进、施行之速、步数之限，皆可自定。</p></div>
+</div>
+</section>
+
+<section id="build">
+<h2>构造</h2>
+<p>全器著于一卷，所赖者皆派森自带之库，不假外求。其直接所用，可分七事：</p>
+<div class="root">牍言编辑器</div>
+<ul class="deps"><li><span class="kind">界面</span><h3>窗与器</h3><p><b>图形库及其主题部件</b></p><p>编辑、回音诸窗，菜单与按钮</p></li><li><span class="kind">界面</span><h3>文与卷</h3><p><b>字体、选卷、告示三库</b></p><p>择字体，启卷藏卷，示警相询</p></li><li><span class="kind">语言</span><h3>辨文</h3><p><b>正则库</b></p><p>析令、辨数、别语法之色</p></li><li><span class="kind">语言</span><h3>运数</h3><p><b>算学库、随机库、时间库</b></p><p>开方、占数、知时与暂驻</p></li><li><span class="kind">存取</span><h3>记录</h3><p><b>数据交换格式库</b></p><p>铸简、读简，存诸项设置</p></li><li><span class="kind">系统</span><h3>应机</h3><p><b>系统与操作系统二库</b></p><p>寻卷之径，受双击所传之卷</p></li><li><span class="kind">系统</span><h3>结缘</h3><p><b>外部调用库、注册表库</b></p><p>使高清之屏不糊，使双击即启</p></li></ul>
+<p class="note">若以打包之具成一可执行之卷，尚须携诸库之间接所赖。尝验其清单，列目凡三百八十六，而各国文字之编码几占其三分之一。故成品之大，远过原稿。</p>
+</section>
+
+<section id="start">
+<h2>启用</h2>
+<ol class="steps">
+<li><div>先备派森之环境（三点八版以上），可自其官网取之。若所得者为打包既成之可执行卷，则此步可省。</div></li>
+<li><div>置 <b>牍言编辑器.pyw</b> 于一固定之所，（或打包之成品），双击启之。</div></li>
+<li><div>于「设置」之「高级」，择「结缘文件」。此后双击 .牍、.简 之卷，即以本器启之。此法惟视窗系统可行。</div></li>
+<li><div>于「范文」中取一篇，按<b>功能五</b>（键盘上排第五功能键）施行之。</div></li>
+</ol>
+</section>
+
+<section id="learn">
+<h2>习作</h2>
+<p>凡五课，由浅入深。抄录简文，粘于编辑器中，施行而观其回音。</p>
+<article class="lesson">
+<h3><span class="no">第一课</span>问安</h3>
+<p>凡习一语，必先问安。<b>书</b>者，出其文于回音之窗；<b>行</b>者，换行也；<b>毕</b>者，终篇也。</p>
+<div class="pair">
+<figure class="code"><figcaption>简文<button type="button" class="copy">抄录</button></figcaption><pre>书　“善哉，世界！”
+行
+毕</pre></figure>
+<figure class="echo"><figcaption>回音</figcaption><pre>善哉，世界！</pre></figure>
+</div>
+<p class="note">引文括以“ ”或「 」。句末之「。」，书之与否皆可。</p>
+</article><article class="lesson">
+<h3><span class="no">第二课</span>赋值与运算</h3>
+<p>甲乙丙丁戊己庚辛，谓之八干，用以暂存其数。<b>令</b>者赋值，<b>加</b>、<b>减</b>、<b>乘</b>、<b>除</b>者运算，其果存于前者。</p>
+<div class="pair">
+<figure class="code"><figcaption>简文<button type="button" class="copy">抄录</button></figcaption><pre>令　甲，十二
+乘　甲，三
+减　甲，六
+书　“所得为”，甲
+行</pre></figure>
+<figure class="echo"><figcaption>回音</figcaption><pre>所得为三十</pre></figure>
+</div>
+<p class="note">汉字与汉字相接，须隔以空；汉字与符号相邻，可径书之。</p>
+</article><article class="lesson">
+<h3><span class="no">第三课</span>较与跃</h3>
+<p>先<b>较</b>其大小，而后<b>跃</b>于标目。往复其间，遂成循环。下例累加一至百。</p>
+<div class="pair">
+<figure class="code"><figcaption>简文<button type="button" class="copy">抄录</button></figcaption><pre>令　甲，零
+令　乙，一
+累：
+　　加　甲，乙
+　　加　乙，一
+　　较　乙，一百
+　　不大跃　累
+书　甲
+行</pre></figure>
+<figure class="echo"><figcaption>回音</figcaption><pre>五千零五十</pre></figure>
+</div>
+<p class="note">「累：」为标目。「不大跃」者，不大于则往也。</p>
+</article><article class="lesson">
+<h3><span class="no">第四课</span>藏数与运算式</h3>
+<p><b>藏</b>者，置数于府库；以【】取之。运算亦可合书一处，括以（）。</p>
+<div class="pair">
+<figure class="code"><figcaption>简文<button type="button" class="copy">抄录</button></figcaption><pre>藏　数，三，一，四，一，五
+令　甲，零
+令　丙，五
+令　乙，零
+取：
+　　加　甲，【数加乙】
+　　加　乙，一
+　　循　丙，取
+书　“总和”，甲，“，其倍”，（甲乘二）
+行</pre></figure>
+<figure class="echo"><figcaption>回音</figcaption><pre>总和十四，其倍二十八</pre></figure>
+</div>
+<p class="note">「循」者，减其数一，犹大于零则跃。</p>
+</article><article class="lesson">
+<h3><span class="no">第五课</span>问答与召</h3>
+<p><b>问</b>者，请人赐一数；<b>召</b>者，召子程而用之，至<b>归</b>则返。</p>
+<div class="pair">
+<figure class="code"><figcaption>简文<button type="button" class="copy">抄录</button></figcaption><pre>书　“请赐一数：”
+问　甲
+召　平方
+书　“其平方为”，乙
+行
+毕
+
+平方：
+　　令　乙，甲
+　　乘　乙，甲
+　　归</pre></figure>
+<figure class="echo"><figcaption>回音</figcaption><pre>请赐一数：<span class="in">九</span>
+其平方为八十一</pre></figure>
+</div>
+<p class="note">子程宜书于「毕」之后，免其误入。</p>
+</article>
+</section>
+
+<section id="orders">
+<h2>令目</h2>
+<p>此举其大要。各令之书法，详见编辑器「典籍」之「凡例」。</p>
+<div class="scroll"><table><tbody><tr><th scope="row">赋值</th><td class="ops">令　易</td><td>赋其值；两相交换</td></tr><tr><th scope="row">算术</th><td class="ops">加　减　乘　除　余　幂</td><td>四则、取余、乘方</td></tr><tr><th scope="row">增益</th><td class="ops">增　损　反　绝　根</td><td>加一、减一、变号、绝对、开方</td></tr><tr><th scope="row">位运</th><td class="ops">与　或　异　非　左移　右移</td><td>按位运算与移位</td></tr><tr><th scope="row">流转</th><td class="ops">较　跃　等跃　异跃　大跃　小跃　循</td><td>比较、跳转、循环</td></tr><tr><th scope="row">叠召</th><td class="ops">压　弹　备　复　召　归</td><td>进出于叠；召子程而归</td></tr><tr><th scope="row">文字</th><td class="ops">抄　填　量　校　析　化</td><td>复制、填充、计长、比较、转换</td></tr><tr><th scope="row">出入</th><td class="ops">书　吟　字　诵　问　读　阅</td><td>出文于外，受言于人</td></tr><tr><th scope="row">杂项</th><td class="ops">卜　历　候　清　行　毕</td><td>占数、知时、暂驻、拂拭、换行、终篇</td></tr></tbody></table></div>
+</section>
+
+<footer>
+<div><p>麦稞落工作室（二零二零－二零二六）出品　布喇谷制作</p>
+<p class="note">此器与此页仅供学习交流之用，不以牟利。</p></div>
+<div class="seal" aria-hidden="true">布喇谷</div>
+</footer>
+</div></main>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('figure').querySelector('pre');
+    function done(t){btn.textContent=t;setTimeout(function(){btn.textContent='抄录'},1600)}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(pre);
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      done(ok?'已抄':'已选中')
+    }
+    if(navigator.clipboard){navigator.clipboard.writeText(pre.textContent).then(function(){done('已抄')},fallback)}else{fallback()}
+  });
+});
+</script>
+</body>
+</html>
